@@ -1,0 +1,17 @@
+JARVIS Architecture Overview
+
+JARVIS is a personal AI operating system built with modern web technologies.
+The backend uses Fastify for high-performance HTTP handling.
+The frontend is built with Next.js and React, using Tailwind CSS for styling.
+PostgreSQL with pgvector extension provides vector similarity search.
+Redis is used for caching and session management.
+Meilisearch provides full-text search capabilities.
+
+Key features include:
+- Natural language chat with Claude AI
+- Web search integration via Tavily
+- Text-to-speech with ElevenLabs
+- Voice input with speech recognition
+- Long-term memory with semantic search
+- Document upload and retrieval
+- Spatial canvas for idea mapping

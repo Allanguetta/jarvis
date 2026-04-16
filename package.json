@@ -1,0 +1,21 @@
+{
+  "name": "jarvis",
+  "private": true,
+  "version": "0.1.0",
+  "description": "JARVIS - Personal AI Operating System",
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "dev:backend": "pnpm --filter @jarvis/backend run dev",
+    "dev:web": "pnpm --filter @jarvis/web run dev",
+    "dev:mobile": "pnpm --filter @jarvis/mobile run dev",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test:exercises": "pnpm --filter @studyforge/exercise-engine run test",
+    "test:exercises:watch": "pnpm --filter @studyforge/exercise-engine run test:watch"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}

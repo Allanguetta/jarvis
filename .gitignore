@@ -1,0 +1,11 @@
+node_modules/
+.claude/
+dist/
+.next/
+.env
+.env.local
+*.log
+.DS_Store
+.turbo
+coverage/
+.cache/

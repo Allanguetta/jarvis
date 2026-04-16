@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "StudyForge",
+    "slug": "studyforge",
+    "version": "0.1.0",
+    "scheme": "studyforge",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0B0E17"
+    },
+    "android": {
+      "package": "com.studyforge.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0E17"
+      }
+    },
+    "platforms": ["android", "ios"],
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

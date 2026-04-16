@@ -1,0 +1,50 @@
+{
+  "name": "@jarvis/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^6.39.0",
+    "@clerk/themes": "^2.4.57",
+    "@jarvis/shared": "workspace:*",
+    "@studyforge/exercise-engine": "workspace:*",
+    "katex": "^0.16.11",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "@reactflow/node-resizer": "^2.2.14",
+    "@xyflow/react": "^12.10.1",
+    "clsx": "^2.1.0",
+    "elkjs": "^0.11.1",
+    "framer-motion": "^12.0.0",
+    "html-to-image": "^1.11.13",
+    "jspdf": "^4.2.0",
+    "mermaid": "^11.13.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.0",
+    "remark-gfm": "^4.0.0",
+    "socket.io-client": "^4.8.3",
+    "three": "^0.183.2",
+    "zustand": "^5.0.0",
+    "@monaco-editor/react": "^4.6.0",
+    "@types/katex": "^0.16.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.183.1",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}
