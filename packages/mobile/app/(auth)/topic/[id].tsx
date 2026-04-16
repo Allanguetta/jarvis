@@ -90,12 +90,26 @@ export default function TopicDetailScreen() {
       />
 
       <View style={styles.footer}>
-        <Button
-          title="Take Quiz"
-          onPress={() => {
-            router.push(`/quiz/${id}?courseId=${courseId}` as any);
-          }}
-        />
+        <View style={styles.footerButtons}>
+          <Button
+            title="Take Quiz"
+            onPress={() => {
+              router.push(`/quiz/${id}?courseId=${courseId}` as any);
+            }}
+            style={styles.footerBtn}
+          />
+          <Pressable
+            style={styles.retrievalBtn}
+            onPress={() => {
+              router.push({
+                pathname: '/(auth)/retrieval/[topicId]',
+                params: { topicId: id ?? '', topicTitle: topicTitle },
+              } as any);
+            }}
+          >
+            <Ionicons name="brain" size={20} color={colors.teal} />
+          </Pressable>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -139,5 +153,23 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.lg,
     borderTopWidth: 1,
     borderTopColor: colors.border,
+  },
+  footerButtons: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    alignItems: 'center',
+  },
+  footerBtn: {
+    flex: 1,
+  },
+  retrievalBtn: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.md,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.teal,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

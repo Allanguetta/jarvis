@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
+import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '@clerk/clerk-expo';
@@ -48,6 +49,7 @@ function StatItem({ icon, label, value, color }: StatItemProps) {
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export default function ProfileScreen() {
+  const profileRouter = useRouter();
   const { signOut } = useAuth();
   const { stats, profile, loading, fetchStats, fetchProfile } = useProgressStore();
 
@@ -202,6 +204,25 @@ export default function ProfileScreen() {
           </View>
         </Card>
 
+        {/* Settings */}
+        <Card style={styles.settingsCard}>
+          <Pressable
+            style={styles.settingsRow}
+            onPress={() => profileRouter.push('/(auth)/focus-settings' as any)}
+          >
+            <View style={[styles.settingsIconBg, { backgroundColor: `${colors.teal}18` }]}>
+              <Ionicons name="timer-outline" size={20} color={colors.teal} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text variant="body" style={{ fontWeight: '500' }}>Focus Settings</Text>
+              <Text variant="caption" color={colors.muted}>
+                Session limits, breaks & daily goals
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+          </Pressable>
+        </Card>
+
         {/* Sign Out */}
         <Button
           title="Sign Out"
@@ -337,6 +358,22 @@ const styles = StyleSheet.create({
   },
   weekDotInactive: {
     backgroundColor: colors.elevated,
+  },
+  settingsCard: {
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.md,
+  },
+  settingsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  settingsIconBg: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   signOutButton: {
     marginHorizontal: spacing.lg,

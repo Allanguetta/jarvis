@@ -11,6 +11,7 @@ import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Text, Button, Badge, Skeleton } from '@/components/ui';
 import ContentBlockRenderer from '@/components/lesson/ContentBlockRenderer';
+import { ConceptConnections } from '@/components/lesson/ConceptConnections';
 import { api } from '@/lib/api';
 import { colors, spacing, radius, typography } from '@/theme';
 
@@ -148,6 +149,73 @@ export default function LessonScreen() {
           </View>
         ))}
 
+        {/* Concept Connections */}
+        {id && (
+          <ConceptConnections
+            conceptId={id}
+            onNavigate={(cId) =>
+              router.push(`/lesson/${cId}?courseId=${courseId}&topicId=${topicId}` as any)
+            }
+          />
+        )}
+
+        {/* Learning tools */}
+        <View style={styles.toolsSection}>
+          <Text variant="heading" style={styles.toolsTitle}>
+            Learning Tools
+          </Text>
+          <View style={styles.toolsGrid}>
+            <Pressable
+              style={styles.toolBtn}
+              onPress={() =>
+                router.push({
+                  pathname: '/(auth)/lesson-chat/[conceptId]',
+                  params: { conceptId: id ?? '', lessonTitle: lesson?.title ?? '' },
+                } as any)
+              }
+            >
+              <Ionicons name="chatbubbles" size={22} color={colors.accent} />
+              <Text variant="caption" color={colors.secondary}>AI Tutor</Text>
+            </Pressable>
+            <Pressable
+              style={styles.toolBtn}
+              onPress={() =>
+                router.push({
+                  pathname: '/(auth)/exercises/[conceptId]',
+                  params: { conceptId: id ?? '', courseId: courseId ?? '', lessonTitle: lesson?.title ?? '' },
+                } as any)
+              }
+            >
+              <Ionicons name="barbell" size={22} color={colors.teal} />
+              <Text variant="caption" color={colors.secondary}>Exercises</Text>
+            </Pressable>
+            <Pressable
+              style={styles.toolBtn}
+              onPress={() =>
+                router.push({
+                  pathname: '/(auth)/teach-back/[conceptId]',
+                  params: { conceptId: id ?? '', lessonTitle: lesson?.title ?? '' },
+                } as any)
+              }
+            >
+              <Ionicons name="school" size={22} color={colors.warning} />
+              <Text variant="caption" color={colors.secondary}>Teach Back</Text>
+            </Pressable>
+            <Pressable
+              style={styles.toolBtn}
+              onPress={() =>
+                router.push({
+                  pathname: '/(auth)/discussions/[conceptId]',
+                  params: { conceptId: id ?? '', lessonTitle: lesson?.title ?? '' },
+                } as any)
+              }
+            >
+              <Ionicons name="people" size={22} color={colors.coral} />
+              <Text variant="caption" color={colors.secondary}>Discuss</Text>
+            </Pressable>
+          </View>
+        </View>
+
         {/* Bottom spacer for sticky button */}
         <View style={{ height: 100 }} />
       </ScrollView>
@@ -239,5 +307,28 @@ const styles = StyleSheet.create({
   },
   actionBtn: {
     width: '100%',
+  },
+  toolsSection: {
+    marginTop: spacing.md,
+    gap: spacing.md,
+  },
+  toolsTitle: {
+    marginBottom: spacing.xs,
+  },
+  toolsGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    gap: spacing.sm,
+  },
+  toolBtn: {
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    flex: 1,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
 });

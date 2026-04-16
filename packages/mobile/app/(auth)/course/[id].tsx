@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Text, ProgressBar, Skeleton } from '@/components/ui';
+import { Text, ProgressBar, Skeleton, Card } from '@/components/ui';
 import { TopicRow } from '@/components/course/TopicRow';
 import { colors, spacing, radius } from '@/theme';
 import { api } from '@/lib/api';
@@ -106,6 +106,46 @@ export default function CourseDetailScreen() {
           </Text>
         </View>
 
+        {/* Course tools */}
+        <View style={styles.courseTools}>
+          <Pressable
+            style={styles.courseToolBtn}
+            onPress={() =>
+              router.push({
+                pathname: '/(auth)/study-chat/[courseId]',
+                params: { courseId: id ?? '', courseTitle: course.title },
+              } as any)
+            }
+          >
+            <Ionicons name="chatbubbles" size={20} color={colors.accent} />
+            <Text variant="caption" color={colors.secondary}>Study Chat</Text>
+          </Pressable>
+          <Pressable
+            style={styles.courseToolBtn}
+            onPress={() =>
+              router.push({
+                pathname: '/(auth)/review/[courseId]',
+                params: { courseId: id ?? '', courseTitle: course.title },
+              } as any)
+            }
+          >
+            <Ionicons name="albums" size={20} color={colors.xp} />
+            <Text variant="caption" color={colors.secondary}>Review</Text>
+          </Pressable>
+          <Pressable
+            style={styles.courseToolBtn}
+            onPress={() =>
+              router.push({
+                pathname: '/(auth)/knowledge-map/[courseId]',
+                params: { courseId: id ?? '', courseTitle: course.title },
+              } as any)
+            }
+          >
+            <Ionicons name="map" size={20} color={colors.teal} />
+            <Text variant="caption" color={colors.secondary}>Mastery</Text>
+          </Pressable>
+        </View>
+
         <View style={styles.topicsList}>
           {topics
             .sort((a: any, b: any) => a.order_index - b.order_index)
@@ -158,6 +198,21 @@ const styles = StyleSheet.create({
   progressSection: {
     gap: spacing.xs + 2,
     marginBottom: spacing.lg,
+  },
+  courseTools: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    marginBottom: spacing.lg,
+  },
+  courseToolBtn: {
+    flex: 1,
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.md,
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   topicsList: {
     gap: spacing.sm,

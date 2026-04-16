@@ -3,6 +3,7 @@ import {
   View,
   FlatList,
   RefreshControl,
+  Pressable,
   StyleSheet,
   ActivityIndicator,
 } from 'react-native';
@@ -97,6 +98,14 @@ export default function DashboardScreen() {
           Ready to learn something new?
         </Text>
       </View>
+
+      {/* Create Course FAB */}
+      <Pressable
+        style={styles.fab}
+        onPress={() => router.push('/(auth)/create-course' as any)}
+      >
+        <Ionicons name="add" size={28} color={colors.white} />
+      </Pressable>
 
       {isLoading ? (
         <DashboardSkeleton />
@@ -205,5 +214,22 @@ const styles = StyleSheet.create({
   },
   emptyButton: {
     paddingHorizontal: spacing.xl,
+  },
+  fab: {
+    position: 'absolute',
+    bottom: spacing.lg,
+    right: spacing.lg,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 10,
+    elevation: 5,
+    shadowColor: colors.accent,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
   },
 });
