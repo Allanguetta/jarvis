@@ -246,12 +246,12 @@ const styles = StyleSheet.create({
   userBubble: {
     alignSelf: 'flex-end',
     backgroundColor: colors.accent,
-    borderBottomRightRadius: radius.xs ?? 4,
+    borderBottomRightRadius: 4,
   },
   assistantBubble: {
     alignSelf: 'flex-start',
     backgroundColor: colors.card,
-    borderBottomLeftRadius: radius.xs ?? 4,
+    borderBottomLeftRadius: 4,
   },
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   botAvatar: {

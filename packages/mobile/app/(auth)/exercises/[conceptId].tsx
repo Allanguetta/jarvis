@@ -206,7 +206,7 @@ export default function ExercisesScreen() {
         {isMultipleChoice && (current.options ?? ['True', 'False']).map((opt, idx) => {
           const isSelected = selectedOption === opt;
           const isCorrectOpt = opt.toLowerCase() === correctAnswer.toLowerCase();
-          let optStyle = styles.optDefault;
+          let optStyle: any = styles.optDefault;
           if (submitted && isCorrectOpt) optStyle = styles.optCorrect;
           else if (submitted && isSelected && !isCorrectOpt) optStyle = styles.optWrong;
           else if (isSelected) optStyle = styles.optSelected;
